@@ -39,6 +39,8 @@ La ventaja de Airflow es que está respaldado por la fundación Apache y cuenta 
 
 Esta herramienta está diseñada para Big Data lo que permite que sea una arquitectura robusta y escalable.
 
+![Airflow](https://github.com/erikriver/mixtli-etc/raw/master/docs/images/airflow-dags1.png "Airflow")
+
 ### Base de almacenamiento
 
 Se usan dos motores de almacenamiento de datos principales, el primero es PostgreSQL es un sistema de gestión de bases de datos relacional orientado a objetos y libre, se escoge este motor por la libertad de uso, documentación existente la comunidad que lo sostiene es muy amplia y sigue creciendo, este motor se usa en este proyecto para el almacenamiento de información de todas las extracciones de información de los portales.
