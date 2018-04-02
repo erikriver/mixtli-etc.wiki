@@ -69,6 +69,19 @@ https://www.metabase.com
 **API:** La integración con Metabase nos permite tener una API muy simple de usar con los datos que se han extraído de los portales, esta API permite descargar los datos en CSV, XLS y JSON.
 
 ## Alertas
-1. **ETL Sensor**
-2. **vía ETL**
-3. **Metabase Alerts**
+El sistema de Alertas es todo un tema ya que dependiendo de lo que se deseé monitorear es la complejidad de la regla de negocios que se debe configurar, se proponen tres niveles de alertamiento:
+ 
+**ETL Sensor**
+Airflow cuenta con unas tareas denominadas `Task Sensor` estas se pueden usar para monitorear la entrada de datos, es decir:
+a) cuando se detecta nuevos datos y es necesario intervención humana para revisión.
+b) cuando no coincide la estructura de datos, esto puede suceder cuando una fuente de datos de extracción automática cambia el orden de sus columnas, elimina columnas o desaparece información que si existía en una extracción anterior.
+
+**Alertas ETL**
+En cada workflow, existe una tarea de análisis que se puede programar una regla de negocios de acuerdo a la necesidad a monitorear, estas reglas se deben crear en conjunto con Ethos o un experto en el tema, estas alertas son fijas y configurable a nivel código por lo que su creación debe estar fundamentada bajo previo análisis de que es un proceso que requiere recurrencia y poco mantenimiento o intervención humana.
+
+Un ejemplo de este tipo de Alerta es cuando se use el motor de búsqueda de Elasticsearch para encontrar relaciones de nombres de funcionarios públicos o nombres de empresas en diferentes fuentes, en este caso no se garantiza un resultado preciso pero se pueden crear alertas cuando se detecte alguna coincidencia entre nombres y se debe requerir validación de un experto en el tema.
+
+**Alertas Metabase**
+Estas alertas son de mas alto nivel y se crean sobre la información ya procesada existente en la base de datos y a demanda del usuario final, Metabase ofrece una capa de alertamiento en base a consultas y parametrizar a demanda, estas al ser de mas alto nivel dicha herramienta facilita la creación de estas alertas y con una buena capacitación no es necesaria la intervención de un técnico o programador para crearla, para mayor referencia en la documentación de Metabase:[Alertas](https://www.metabase.com/docs/latest/users-guide/15-alerts.html)
+
+Este tipo de alertas se pueden crear cuando se requieran comparar presupuestos en rangos de fechas dinámicos y se desconoce mucho de la estructura de la información.
