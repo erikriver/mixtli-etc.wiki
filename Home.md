@@ -62,4 +62,11 @@ https://www.metabase.com
 
 ## Consumo de datos al público
 
-Portal público de indicadores: Aunque con las herramientas propuestas anteriormente permite la concentración y análisis de datos, uno de los requisitos es que dichos análisis sean expuestos al público por lo que se propone un sitio de contenido dinámico para publicar los reportes e indicadores específicos 
+**Portal público de indicadores:** Aunque con las herramientas propuestas anteriormente permite la concentración y análisis de datos, uno de los requisitos es que dichos análisis sean expuestos al público por lo que se propone un sitio de contenido dinámico para publicar los reportes e indicadores específicos 
+
+**API:** La integración con Metabase nos permite tener una API muy simple de usar con los datos que se han extraído de los portales, esta API permite descargar los datos en CSV, XLS y JSON.
+
+## Alertas
+*ETL Sensor*
+*vía ETL*
+* Metabase Alerts*
