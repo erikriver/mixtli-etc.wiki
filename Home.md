@@ -67,6 +67,6 @@ https://www.metabase.com
 **API:** La integración con Metabase nos permite tener una API muy simple de usar con los datos que se han extraído de los portales, esta API permite descargar los datos en CSV, XLS y JSON.
 
 ## Alertas
-*ETL Sensor*
-*vía ETL*
-* Metabase Alerts*
+1. **ETL Sensor**
+2. **vía ETL**
+3. ** Metabase Alerts**
