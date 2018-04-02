@@ -69,4 +69,4 @@ https://www.metabase.com
 ## Alertas
 1. **ETL Sensor**
 2. **vía ETL**
-3. ** Metabase Alerts**
+3. **Metabase Alerts**
