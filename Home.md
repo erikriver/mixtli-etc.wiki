@@ -101,13 +101,13 @@ A continuación se explican algunos casos de usos creados en este prototipo
 | --- | --- |
 |Descripción|Esta tarea extrae y carga en la base de datos información del sitio **Sistema de información pública de proveedores y contratistas** contiene dos datasets uno el listado de proveedores y el otro el de contratos, en ambos la información se comparte en formato Microsoft Excel|
 |Rol|Analista de Plataforma|
-|Flujo|<ul><li>Cargar contenido de https://pemexpass.pemex.com/sippc/</li><li>Emular click en pestaña "Lista de Proveedores" (`li.rtsLI:nth-child(2)`)</li><li>Emular click en botón de descarga `input[id=gridListaProveedores_ctl00_ctl02_ctl00_ExportToExcelButton]`</li><li>Esperar respuesta de archivo y guardarlo en carpeta `downloads`</li><li>Renombrar columnas de archivo</li><li>Cargar archivo en tabla `02_pemex_proveedores_contratos_proveedores`</li></ul>|
+|Flujo|<ul><li>Cargar contenido de https://pemexpass.pemex.com/sippc/</li><li>Emular click en pestaña "Lista de Proveedores" (`li.rtsLI:nth-child(2)`)</li><li>Emular click en botón de descarga `input[id=gridListaProveedores_ctl00_ctl02_ctl00_ExportToExcelButton]`</li><li>Esperar respuesta de archivo y guardarlo en carpeta `downloads`</li><li>Renombrar columnas de archivo</li><li>Cargar archivo en tabla `02_pemex_proveedores_contratos_proveedores`</li>li>Emular click en pestaña "Lista de Contratos" (`li.rtsLI:nth-child(3)`)</li><li>Emular click en botón de descarga `input[id=gridListaContratos_ctl00_ctl02_ctl00_ExportToExcelButton]`</li><li>Esperar respuesta de archivo y guardarlo en carpeta `downloads`</li><li>Renombrar columnas de archivo</li><li>Cargar archivo en tabla `02_pemex_proveedores_contratos_contratos`</li></ul>|
 |Captura de pantalla|![02_pemex_proveedores_contratos](https://github.com/erikriver/mixtli-etc/raw/master/docs/images/02_pemex_proveedores_contratos-dag2.png "02_pemex_proveedores_contratos")|
 
 ## 03_siem_informacion_empresarial
 | Concepto | Detalle |
 | --- | --- |
-|Descripción||
-|Rol||
-|Flujo||
+|Descripción|Esta tarea es extrae toda la información del portal **Sistema de Información Empresarial Mexicano** con el objetivo de tener una base indexada y que permita la busqueda de patrones para vinculación y validación de empresas listadas en otros datasets|
+|Rol|Analista de Plataforma|
+|Flujo|En este caso se hizo una instrospección al sitio web y para poder automatizar la descarga de las empresas en formato Microsoft Excel, se descubrió que inyectando el `id` de `Actividades` a esta url https://www.siem.gob.mx/siem/portal/consultas/guarda.asp?language=0&captcha=1&var=0consulta=1&sector=0&Actividades=11&registrosTotales=0 descarga todos los datos categorizados a dicha actividad. <ul><li>Cargar portal</li><li>Crear tarea por actividad</li><li>Cada tarea es independiente de descargar el archivo de la actividad que le corresponde</li><li>Se renombran columnas y se carga a la base de datos</li><li>En paralelo se indexan datos mas relevantes de empresas en el motor de *ElasticSeach*</li></ul>|
 |Captura de pantalla|![03_siem_informacion_empresarial](https://github.com/erikriver/mixtli-etc/raw/master/docs/images/03_siem_informacion_empresaria-dag1.png "03_siem_informacion_empresarial")|
