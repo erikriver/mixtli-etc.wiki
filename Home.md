@@ -12,6 +12,8 @@ En este documento explica la visión general, las características técnicas y l
 # URL de Prototipos
 * Airflow ETL: http://ec2-54-152-79-203.compute-1.amazonaws.com:8080/
 * Metabase: http://ec2-54-152-79-203.compute-1.amazonaws.com:3000/
+    - usuario: `info@retoethos.org`
+    - contraseña: `RetoEthos1`
 * Ejemplo de reporte Metabase: http://ec2-54-152-79-203.compute-1.amazonaws.com:3000/public/dashboard/2f255a0c-867e-4857-9ddd-6b7bbfc75c27
 * Sitio público: http://ec2-54-152-79-203.compute-1.amazonaws.com/public/
 
