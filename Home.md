@@ -9,6 +9,11 @@ En este documento explica la visión general, las características técnicas y l
 - Sistema de Alertas en base a reglas de negocios de posibles irregularidades o malas prácticas.
 - Una API para el consumo de datos procesados por la herramienta.
 
+# URL de Prototipos
+Airflow ETL: http://ec2-54-152-79-203.compute-1.amazonaws.com:8080/
+Metabase: http://ec2-54-152-79-203.compute-1.amazonaws.com:3000/
+Sitio público: http://ec2-54-152-79-203.compute-1.amazonaws.com/public/
+
 # Esquema general
 ![Esquema general](https://github.com/erikriver/mixtli-etc/raw/master/docs/images/esquema-general.png "Esquema general")
 
