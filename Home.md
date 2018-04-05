@@ -85,3 +85,29 @@ Un ejemplo de este tipo de Alerta es cuando se use el motor de búsqueda de Elas
 Estas alertas son de mas alto nivel y se crean sobre la información ya procesada existente en la base de datos y a demanda del usuario final, Metabase ofrece una capa de alertamiento en base a consultas y parametrizar a demanda, estas al ser de mas alto nivel dicha herramienta facilita la creación de estas alertas y con una buena capacitación no es necesaria la intervención de un técnico o programador para crearla, para mayor referencia en la documentación de Metabase:[Alertas](https://www.metabase.com/docs/latest/users-guide/15-alerts.html)
 
 Este tipo de alertas se pueden crear cuando se requieran comparar presupuestos en rangos de fechas dinámicos y se desconoce mucho de la estructura de la información.
+
+# Casos de Uso
+
+A continuación se explican algunos casos de usos creados en este prototipo
+## 00_configurar_sistema
+| Concepto | Detalle |
+| --- | --- |
+| Descripción | Aunque no es una tarea crítica de análisis, esta se encarga de ejecutarse la primera vez para configurar la plataforma, contiene las conexiones a las bases de datos, las configuraciones de algunos valores constantes, incluso sirve como tarea de restauración en caso de que falle la algo de la plataforma y se tenga que restaurar |
+| Rol | Administrador de Plataforma |
+| Flujo | <ul><li> Conexiones a PostgreSQL </li><li> Creación de base de datos de las extracciones y análisis</li><li>Crear tabla con el listado y definición de todas las base de datos usadas, las urls y su estructura</li><li> Configuración de conexión a Metabase </li><li> Conexión a ElasticSerach</li><li> Creación de variables del entorno de Airflow</li></ul>|
+
+## 02_pemex_proveedores_contratos
+| Concepto | Detalle |
+| --- | --- |
+|Descripción|Esta tarea extrae y carga en la base de datos información del sitio **Sistema de información pública de proveedores y contratistas** contiene dos datasets uno el listado de proveedores y el otro el de contratos, en ambos la información se comparte en formato Microsoft Excel|
+|Rol|Analista de Plataforma|
+|Flujo|<ul><li>Cargar contenido de https://pemexpass.pemex.com/sippc/</li><li>Emular click en pestaña "Lista de Proveedores" (`li.rtsLI:nth-child(2)`)</li><li>Emular click en botón de descarga `input[id=gridListaProveedores_ctl00_ctl02_ctl00_ExportToExcelButton]`</li><li>Esperar respuesta de archivo y guardarlo en carpeta `downloads`</li><li>Renombrar columnas de archivo</li><li>Cargar archivo en tabla `02_pemex_proveedores_contratos_proveedores`</li></ul>|
+|Captura de pantalla|![02_pemex_proveedores_contratos](https://github.com/erikriver/mixtli-etc/raw/master/docs/images/02_pemex_proveedores_contratos-dag2.png "02_pemex_proveedores_contratos")|
+
+## 03_siem_informacion_empresarial
+| Concepto | Detalle |
+| --- | --- |
+|Descripción||
+|Rol||
+|Flujo||
+|Captura de pantalla|![03_siem_informacion_empresarial](https://github.com/erikriver/mixtli-etc/raw/master/docs/images/03_siem_informacion_empresaria-dag1.png "03_siem_informacion_empresarial")|
